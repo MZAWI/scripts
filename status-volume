@@ -1,0 +1,17 @@
+#!/bin/bash
+
+
+# click on the bar
+case $BLOCK_BUTTON in
+	1) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle;;
+	3) setsid -w -f "$TERMINAL" -e alsamixer;;
+	4) wpctl set-volume --limit=1.0 @DEFAULT_AUDIO_SINK@ 3%+;;
+	5) wpctl set-volume --limit=1.0 @DEFAULT_AUDIO_SINK@ 3%-;;
+esac
+
+# record volume level (left but I keep both sides the same anyways)
+vol=$(amixer sget Master | awk '/Front Left:/ { print $5}' | sed 's/\[//g ; s/\]//g')
+
+# send to bar
+echo vol: $vol
+

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Open multiple brave profiles at once, read from a file line by line
+# Usually, their directory names are stored as "Profile X"
+
+[[ -n "$1" ]] && FILE="$1" || FILE="$HOME/db/braveprofiles"
+[[ -f $FILE ]] || exit
+
+mapfile -t PROFILES < $FILE
+
+for PROFILE in "${PROFILES[@]}"; do
+	[[ -n $PROFILE ]] && [[ -d "$HOME/.config/BraveSoftware/Brave-Browser/$PROFILE" ]] || continue
+	exec brave --profile-directory="$PROFILE" &
+done
+
